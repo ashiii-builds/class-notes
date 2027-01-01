@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1b">
+<title>NIAMT CSE'30 — Class Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#080d1b;--surface:#101a2d;--surface2:#14223a;--ink:#edf4ff;--muted:#91a3bf;--line:#243652;--cyan:#55d9ff;--blue:#657bff;--purple:#a879ff;--green:#63e6b1;--red:#ff718b;--shadow:0 24px 70px #0008}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 12% 0%,#18315b 0,transparent 35%),radial-gradient(ellipse at 90% 12%,#29184b 0,transparent 30%),var(--bg);color:var(--ink);font:15px/1.6 "DM Sans",sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:linear-gradient(#8aa8d00d 1px,transparent 1px),linear-gradient(90deg,#8aa8d00d 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(to bottom,black,transparent 85%);z-index:-1}
+button,input,select{font:inherit}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+button{cursor:pointer}
+.topbar{max-width:1120px;margin:auto;padding:22px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font:700 16px "Space Grotesk",sans-serif;letter-spacing:.02em}
+.brand-mark{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--cyan),var(--blue));color:#07101e;box-shadow:0 0 28px #55d9ff44;font-size:19px}
+.top-actions{display:flex;align-items:center;gap:10px}
+.sound-toggle,.pill-btn{border:1px solid var(--line);background:#111d31d9;color:var(--ink);padding:9px 13px;border-radius:999px;display:flex;align-items:center;gap:8px;transition:.25s}
+.sound-toggle:hover,.pill-btn:hover{border-color:#5c9fff;transform:translateY(-2px);background:#182944}
+.sound-dot{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 10px var(--green)}
+.hero{max-width:1120px;margin:42px auto 0;padding:38px 24px 78px;position:relative}
+.hero-content{max-width:760px;position:relative;z-index:1;animation:rise .8s both}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;padding:7px 12px;border:1px solid #4c82bd55;background:#10233a99;border-radius:999px;color:#a9dfff;font-size:12px;font-weight:700;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow:before{content:"";width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+h1{font:700 clamp(48px,8vw,86px)/.98 "Space Grotesk",sans-serif;letter-spacing:-.065em;margin:22px 0 16px}
+h1 span{background:linear-gradient(100deg,#f4f8ff 8%,#7ce5ff 48%,#9e8bff 90%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{font-size:17px;color:var(--muted);max-width:570px;margin:0}
+.hero-glow{position:absolute;width:350px;height:350px;right:5%;top:-5px;border-radius:50%;background:radial-gradient(circle,#3d74ff2b,transparent 68%);filter:blur(12px);pointer-events:none;animation:pulse 5s ease-in-out infinite}
+.hero-orbit{position:absolute;right:10%;top:20px;width:220px;height:220px;border:1px solid #75baff22;border-radius:50%;transform:rotate(-25deg);pointer-events:none}
+.hero-orbit:before,.hero-orbit:after{content:"";position:absolute;border:1px solid #75baff24;border-radius:50%;inset:22px}
+.hero-orbit:after{inset:48px}
+main{max-width:1120px;margin:-30px auto 80px;padding:0 24px;position:relative;z-index:2}
+.panel{background:linear-gradient(145deg,#111d31f5,#0d1729f5);border:1px solid #34496888;border-radius:22px;box-shadow:var(--shadow);backdrop-filter:blur(18px)}
+.upload-panel{padding:24px;margin-bottom:34px}
+.section-head{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:18px}
+.section-title{display:flex;align-items:center;gap:12px}
+.section-icon{width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:#1c3c5b;color:var(--cyan);font-size:20px}
+h2{font:600 21px "Space Grotesk",sans-serif;margin:0;letter-spacing:-.02em}
+.sub{color:var(--muted);font-size:13px;margin:3px 0 0}
+details>summary{list-style:none;cursor:pointer}
+details>summary::-webkit-details-marker{display:none}
+.chevron{color:var(--muted);transition:transform .25s}
+details[open] .chevron{transform:rotate(180deg)}
+form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:20px;animation:rise .35s both}
+.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+.field.full{grid-column:1/-1}
+label{font-size:12px;color:#aebed5;font-weight:600;letter-spacing:.02em}
+input,select{width:100%;background:#091426;border:1px solid #2b405e;border-radius:11px;color:var(--ink);padding:12px 13px;outline:none;transition:border .2s,box-shadow .2s}
+input::placeholder{color:#647791}
+input:focus,select:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #55d9ff18}
+input[type=file]{padding:9px;color:var(--muted)}
+input[type=file]::file-selector-button{border:0;border-radius:7px;padding:7px 10px;margin-right:10px;background:#1d3654;color:#cdeeff;cursor:pointer}
+.primary{border:0;border-radius:11px;background:linear-gradient(105deg,#397bff,#7864ff 65%,#a36cff);color:white;font-weight:700;padding:13px 18px;box-shadow:0 8px 25px #536dff35;transition:transform .2s,filter .2s,box-shadow .2s}
+.primary:hover{transform:translateY(-2px);filter:brightness(1.12);box-shadow:0 12px 30px #536dff55}
+.primary:active{transform:translateY(0) scale(.985)}
+.primary:disabled{opacity:.55;cursor:wait;transform:none}
+.form-foot{display:flex;align-items:center;gap:12px;grid-column:1/-1}
+#msg{margin:0 0 20px;padding:0;min-height:0;color:var(--muted);font-size:14px}
+#msg:not(:empty){padding:12px 15px;border:1px solid #31516d;background:#10243a;border-radius:12px;animation:rise .25s both}
+#msg.success{border-color:#276b59;background:#0e2b28;color:#9df2cf}
+#msg.error{border-color:#73394a;background:#301a29;color:#ffb2c0}
+.notes-head{display:flex;align-items:end;justify-content:space-between;gap:18px;margin:0 0 18px}
+.notes-head h2{font-size:27px}
+.note-count{font-size:12px;color:var(--muted);border:1px solid var(--line);padding:6px 10px;border-radius:999px;white-space:nowrap}
+.search-wrap{position:relative;margin-bottom:18px}
+.search-wrap span{position:absolute;left:15px;top:50%;transform:translateY(-50%);color:#8298b6;font-size:17px}
+#search{padding-left:43px;border-radius:13px;background:#0d192b}
+#list{padding:0;margin:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:15px}
+#list li{list-style:none;min-width:0;position:relative;overflow:hidden;padding:19px;border:1px solid #2a405e;border-radius:16px;background:linear-gradient(145deg,#14243b,#0e192b);transition:transform .25s,border-color .25s,box-shadow .25s;animation:cardIn .45s both}
+#list li:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(var(--cyan),var(--purple));opacity:.85}
+#list li:hover{transform:translateY(-5px);border-color:#5a8ec5;box-shadow:0 15px 35px #0005,0 0 22px #4a9fff12}
+#list a{display:block;color:#e8f6ff;text-decoration:none;font:600 18px/1.35 "Space Grotesk",sans-serif;margin-bottom:12px;overflow-wrap:anywhere}
+#list a:hover{color:var(--cyan)}
+.note-meta{color:#9aacc5;font-size:12px;line-height:1.8}
+.note-tag{display:inline-block;color:#8fe7ff;background:#15334a;border:1px solid #24516a;border-radius:6px;padding:3px 7px;margin-bottom:10px;font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.empty{grid-column:1/-1;text-align:center;padding:36px 18px!important;color:var(--muted);border-style:dashed!important}
+.empty strong{display:block;color:var(--ink);font:600 18px "Space Grotesk";margin-bottom:5px}
+.loading-card{height:160px;border-radius:16px;border:1px solid #263b57;background:linear-gradient(100deg,#101c2f 20%,#1b2c46 38%,#101c2f 58%);background-size:200% 100%;animation:shimmer 1.25s linear infinite}
+footer{max-width:1120px;margin:0 auto;padding:0 24px 32px;color:#617590;font-size:12px;display:flex;justify-content:space-between;gap:12px}
+#musicHint{font-size:11px;color:#8195b1}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes shimmer{to{background-position:-200% 0}}
+@keyframes pulse{50%{transform:scale(1.12);opacity:.65}}
+@media(max-width:650px){.topbar{padding:16px}.brand{font-size:13px}.hero{margin-top:28px;padding:30px 18px 65px}.hero-orbit{right:-65px;opacity:.5}main{padding:0 14px}.upload-panel{padding:18px}.section-head{align-items:flex-start}form{grid-template-columns:1fr}.field.full,.form-foot{grid-column:1}.notes-head h2{font-size:23px}footer{padding:0 16px 24px;flex-direction:column}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="topbar">
+  <div class="brand"><div class="brand-mark">⌘</div><span>NIAMT <span style="color:#71dfff">CSE'30</span> / NOTES</span></div>
+  <div class="top-actions">
+    <button class="sound-toggle" id="musicToggle" type="button" aria-pressed="false" title="Play or pause Punjabi Bhangra background music"><span class="sound-dot"></span><span id="musicLabel">Play Bhangra</span> ♫</button>
+    <label class="sr-only" for="musicVolume">Music volume</label><input id="musicVolume" type="range" min="0" max="1" step="0.05" value="0.35" aria-label="Music volume" style="width:78px;accent-color:#55d9ff">
+  </div>
+</nav>
+<header class="hero">
+  <div class="hero-glow"></div><div class="hero-orbit"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Your class companion · 2030 batch</div>
+    <h1>Learn. Save.<br><span>Level up.</span></h1>
+    <p>One organised space for class notes from every semester. Find a lecture, open the material, and keep moving forward.</p>
+  </div>
+</header>
+<main>
+  <p id="msg" role="status" aria-live="polite"></p>
+  <section class="panel upload-panel">
+    <details id="uploadDetails">
+      <summary class="section-head">
+        <div class="section-title"><div class="section-icon">↥</div><div><h2>Upload a note</h2><p class="sub">Share a lecture resource with your batch</p></div></div>
+        <span class="chevron">⌄</span>
+      </summary>
+      <form id="upload">
+        <div class="field"><label for="title">TOPIC OF THE CLASS</label><input id="title" name="title" placeholder="e.g. Introduction to C" maxlength="150" required></div>
+        <div class="field"><label for="subject">SUBJECT</label><input id="subject" name="subject" placeholder="e.g. Programming in C" maxlength="80" required></div>
+        <div class="field"><label for="teacher">TEACHER'S NAME</label><input id="teacher" name="teacher" placeholder="Teacher name" maxlength="80" required></div>
+        <div class="field"><label for="lecture_no">LECTURE NUMBER</label><input id="lecture_no" name="lecture_no" type="number" min="1" max="200" placeholder="Lecture number" required></div>
+        <div class="field"><label for="semester">SEMESTER</label><select id="semester" name="semester" aria-label="Semester" required><option value="">Choose semester</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></div>
+        <div class="field"><label for="class_date">CLASS DATE</label><input id="class_date" name="class_date" type="date" required></div>
+        <div class="field"><label for="uploader_name">UPLOADED BY</label><input id="uploader_name" name="uploader_name" placeholder="Your name" maxlength="80" required></div>
+        <div class="field"><label for="file">FILE · PDF / JPG / PNG · MAX 5 MB</label><input id="file" name="file" type="file" accept=".pdf,.jpg,.jpeg,.png,application/pdf,image/jpeg,image/png" required></div>
+        <div class="form-foot"><button class="primary" type="submit">Upload note <span aria-hidden="true">↗</span></button><span id="uploadStatus" class="sub">Files are stored in the notes library.</span></div>
+      </form>
+    </details>
+  </section>
+  <section aria-labelledby="notesTitle">
+    <div class="notes-head"><div><h2 id="notesTitle">Explore class notes</h2><p class="sub">Browse the latest resources from your batch.</p></div><span class="note-count" id="noteCount">Loading notes…</span></div>
+    <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Search topic, subject, teacher or semester…" aria-label="Search notes"></div>
+    <ul id="list" aria-live="polite"><li class="loading-card" aria-label="Loading notes"></li><li class="loading-card" aria-label="Loading notes"></li><li class="loading-card" aria-label="Loading notes"></li></ul>
+  </section>
+</main>
+<footer><span>NIAMT CSE'30 · Built for sharing knowledge.</span><span id="musicHint">Punjabi Bhangra soundtrack · use the music control to play</span></footer>
+<audio id="backgroundMusic" src="echoes_of_lumen-punjabi-song-bhangra-dance-energy-589272.mp3" preload="metadata" loop></audio>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Existing Supabase project credentials and schema are preserved.
+const SUPABASE_URL = "https://rgmyzmxutwbjkdtpwnay.supabase.co";
+const SUPABASE_KEY = "sb_publishable_tAKfGv2GwT8wbM06yTEg6g_tRO-6y2d"; // publishable key; never use service_role in frontend
+
+const $ = id => document.getElementById(id);
+const say = (message, type = "") => { $("msg").textContent = message; $("msg").className = type; };
+const backgroundMusic = $("backgroundMusic");
+backgroundMusic.volume = Number($("musicVolume").value);
+const audio = (() => {
+  let ctx;
+  function effect(freq, duration, volume, when=0) {
+    try {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!ctx) ctx = new AC();
+      if (ctx.state === "suspended") ctx.resume();
+      const t=ctx.currentTime+when, osc=ctx.createOscillator(), gain=ctx.createGain();
+      osc.type="sine"; osc.frequency.setValueAtTime(freq,t);
+      gain.gain.setValueAtTime(.0001,t);
+      gain.gain.exponentialRampToValueAtTime(volume,t+.012);
+      gain.gain.exponentialRampToValueAtTime(.0001,t+duration);
+      osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t+duration+.02);
+    } catch (_) {}
+  }
+  return {
+    click(){effect(620,.055,.018);},
+    success(){effect(523,.2,.035);effect(659,.22,.03,.13);effect(784,.32,.025,.27);},
+    hover(){if(!backgroundMusic.paused)effect(880,.035,.004);}
+  };
+})();
+$("musicVolume").addEventListener("input", e => { backgroundMusic.volume=Number(e.target.value); });
+$("musicToggle").addEventListener("click", async () => {
+  if (!backgroundMusic.paused) {
+    backgroundMusic.pause();
+    $("musicLabel").textContent="Play Bhangra";
+    $("musicToggle").setAttribute("aria-pressed","false");
+    return;
+  }
+  try {
+    await backgroundMusic.play();
+    $("musicLabel").textContent="Music on";
+    $("musicToggle").setAttribute("aria-pressed","true");
+  } catch (error) {
+    $("musicLabel").textContent="Tap to retry";
+    say("Music could not start. Keep the MP3 in the same folder as this HTML file, then tap Play Bhangra again.","error");
+  }
+});
+backgroundMusic.addEventListener("ended", () => {
+  $("musicLabel").textContent="Play Bhangra";
+  $("musicToggle").setAttribute("aria-pressed","false");
+});
+backgroundMusic.addEventListener("error", () => {
+  $("musicLabel").textContent="Audio missing";
+  $("musicToggle").title="Place the supplied MP3 beside this HTML file";
+});
+
+document.addEventListener("click",e=>{if(e.target.closest("button")&&e.target.id!=="musicToggle")audio.click();});
+document.addEventListener("pointerover",e=>{if(e.target.closest("#list li"))audio.hover();});
+
+if (!SUPABASE_URL.startsWith("PASTE")) {
+  const db = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+  let notes = [];
+  function show() {
+    const q = $("search").value.trim().toLowerCase();
+    const found = notes.filter(n => `${n.title} ${n.subject} ${n.teacher ?? ""} lecture ${n.lecture_no ?? ""} sem ${n.semester}`.toLowerCase().includes(q));
+    $("noteCount").textContent = `${found.length} ${found.length===1?"note":"notes"} found`;
+    if(!found.length){$("list").replaceChildren();const empty=document.createElement("li");empty.className="empty";empty.innerHTML="<strong>No notes found</strong>Try another search, or upload the first note for this topic."; $("list").append(empty);return;}
+    $("list").replaceChildren(...found.map((n,index)=>{
+      const li=document.createElement("li");li.style.animationDelay=`${Math.min(index,8)*45}ms`;
+      const tag=document.createElement("span");tag.className="note-tag";tag.textContent=`Semester ${n.semester}`;
+      const a=document.createElement("a");a.textContent=n.title;a.href=db.storage.from("notes").getPublicUrl(n.file_path).data.publicUrl;a.target="_blank";a.rel="noopener noreferrer";
+      const info=document.createElement("div");info.className="note-meta";info.textContent=`${n.subject} · Lecture ${n.lecture_no ?? "-"}\n${n.teacher ?? "Teacher not given"} · ${n.class_date} · By ${n.uploader_name}`;
+      li.append(tag,a,info);return li;
+    }));
+  }
+  async function load(){
+    $("list").innerHTML='<li class="loading-card" aria-label="Loading notes"></li><li class="loading-card" aria-label="Loading notes"></li><li class="loading-card" aria-label="Loading notes"></li>';
+    $("noteCount").textContent="Connecting…";
+    try {
+      const {data,error}=await db.from("notes").select("*").order("class_date",{ascending:false});
+      if(error) throw error;
+      notes=data||[];show();
+      if (!notes.length) say("Connected to Supabase. No notes have been uploaded yet.","success");
+    } catch(error) {
+      $("list").replaceChildren();
+      $("noteCount").textContent="Connection failed";
+      const detail=error?.message||String(error);
+      if (error instanceof TypeError || /failed to fetch|network|fetch/i.test(detail)) {
+        say("Cannot reach Supabase from this browser. Check that the Project URL and publishable/anon key are copied from the same Supabase project, the project is active, and your network or browser is not blocking *.supabase.co. Then reload this page. Details: "+detail,"error");
+      } else {
+        say("Supabase returned an error: "+detail+". Check the notes table and its SELECT/RLS policy in Supabase.","error");
+      }
+      console.error("Supabase notes query failed:",error);
+    }
+  }
+  $("upload").onsubmit=async e=>{
+    e.preventDefault();const form=e.target,button=form.querySelector('button[type="submit"]');
+    const {file,...note}=Object.fromEntries(new FormData(form));
+    if(!file||!file.size)return say("Please choose a file to upload.","error");
+    if(file.size>5242880)return say("File is over 5 MB. Compress it and try again.","error");
+    const allowed=["application/pdf","image/jpeg","image/png"];
+    if(!allowed.includes(file.type))return say("Only PDF, JPG and PNG files are accepted.","error");
+    button.disabled=true;button.textContent="Uploading…";$("uploadStatus").textContent="Please keep this page open while the file uploads.";say("Uploading your note…");
+    try{
+      let {data:{session}}=await db.auth.getSession();
+      if(!session){const {data,error:authError}=await db.auth.signInAnonymously();if(authError)throw authError;session=data.session;}
+      const user=session.user,ext=file.name.split(".").pop().toLowerCase(),path=`${user.id}/${crypto.randomUUID()}.${ext}`;
+      let {error}=await db.storage.from("notes").upload(path,file);
+      if(error)throw error;
+      ({error}=await db.from("notes").insert({...note,file_path:path}));
+      if(error)throw error;
+      form.reset();say("Note uploaded successfully. It is now in the notes library.","success");$("uploadStatus").textContent="Upload complete.";audio.success();await load();
+    }catch(error){say("Upload failed: "+(error.message||"Please try again."),"error");$("uploadStatus").textContent="Upload could not be completed.";}
+    finally{button.disabled=false;button.innerHTML='Upload note <span aria-hidden="true">↗</span>';}
+  };
+  $("search").oninput=show;
+  load();
+} else {say("Setup needed: add your Supabase URL and key inside index.html.","error");}
+</script>
+</body>
+</html>
